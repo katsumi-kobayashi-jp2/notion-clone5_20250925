@@ -1,0 +1,28 @@
+import { Navigate, Outlet } from 'react-router-dom';
+import SideBar from './components/SideBar';
+import { SearchModal } from './components/SearchModal';
+import { useCurrentUserStore } from './pages/cuurennt-user.state';
+
+const Layout = () => {
+  const {currentUser}  = useCurrentUserStore()
+  console.log("currentUser")
+  console.log(currentUser)
+  if (currentUser === null || currentUser === undefined) return <Navigate replace to = "/signin" />
+  return (
+    <div className="h-full flex">
+      <SideBar onSearchButtonClicked={() => {}} />
+      <main className="flex-1 h-full overflow-y-auto">
+        <Outlet />
+        <SearchModal
+          isOpen={false}
+          notes={[]}
+          onItemSelect={() => {}}
+          onKeywordChanged={() => {}}
+          onClose={() => {}}
+        />
+      </main>
+    </div>
+  );
+};
+
+export default Layout;
